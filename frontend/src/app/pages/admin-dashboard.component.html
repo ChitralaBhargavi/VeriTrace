@@ -1,0 +1,43 @@
+<section class="admin-page">
+  <div class="page-heading">
+    <div><span class="eyebrow">VERITRACE ADMINISTRATION</span><h1>Platform overview</h1><p>Manage account access and keep track of platform activity.</p></div>
+    <a class="primary-link" routerLink="/admin/registrations">Review registrations @if (data?.counts?.pendingRegistrations) { <span class="pending-count">{{ data?.counts?.pendingRegistrations }}</span> }</a>
+  </div>
+  @if (loading) {
+    <div class="state-card">Loading live platform information…</div>
+  } @else if (error) {
+    <div class="state-card error-state" role="alert">{{ error }} <button type="button" class="inline-button" (click)="load()">Retry</button></div>
+  } @else if (data) {
+    @if (data.counts.pendingRegistrations > 0) {
+      <a class="pending-banner" routerLink="/admin/registrations"><span class="alert-dot"></span><span><strong>{{ data.counts.pendingRegistrations }} application{{ data.counts.pendingRegistrations === 1 ? '' : 's' }} awaiting review</strong><small>Review Supplier and Third-Party Verifier details before granting access.</small></span><b>Review →</b></a>
+    }
+    <div class="metric-grid">
+      <article class="metric-card"><span class="metric-icon">◎</span><small>TOTAL REGISTERED USERS</small><strong>{{ data.counts.totalUsers }}</strong><a routerLink="/admin/suppliers">View user accounts →</a></article>
+      <article class="metric-card metric-pending"><span class="metric-icon">◷</span><small>PENDING REGISTRATIONS</small><strong>{{ data.counts.pendingRegistrations }}</strong><a routerLink="/admin/registrations">Review requests →</a></article>
+      <article class="metric-card metric-approved"><span class="metric-icon">✓</span><small>APPROVED USERS</small><strong>{{ data.counts.approvedUsers }}</strong><a routerLink="/admin/suppliers">View users →</a></article>
+      <article class="metric-card metric-rejected"><span class="metric-icon">×</span><small>REJECTED USERS</small><strong>{{ data.counts.rejectedUsers }}</strong><a routerLink="/admin/suppliers">View users →</a></article>
+      <article class="metric-card"><span class="metric-icon">⌂</span><small>TOTAL SUPPLIERS</small><strong>{{ data.counts.totalSuppliers }}</strong><a routerLink="/admin/suppliers">Manage suppliers →</a></article>
+      <article class="metric-card metric-products"><span class="metric-icon">▤</span><small>TOTAL PRODUCTS</small><strong>{{ data.counts.totalProducts }}</strong><a routerLink="/admin/products">Monitor products →</a></article>
+      <article class="metric-card metric-review"><span class="metric-icon">↻</span><small>PRODUCTS PENDING VERIFICATION</small><strong>{{ data.counts.productsPendingVerification }}</strong><a routerLink="/admin/products">View products →</a></article>
+    </div>
+
+    @defer (on immediate) {
+      <app-role-analytics-dashboard role="admin"></app-role-analytics-dashboard>
+    } @placeholder {
+      <div class="state-card" role="status">Loading interactive analytics…</div>
+    }
+
+    <section class="panel recent-panel">
+      <div class="panel-heading"><div><span class="eyebrow">ACCOUNT ACCESS</span><h2>Recently registered users</h2></div><a routerLink="/admin/suppliers">View all users →</a></div>
+      @if (data.recentlyRegisteredUsers.length === 0) {
+        <div class="empty-state"><span class="empty-icon">◎</span><strong>No registered users yet</strong><small>New user accounts will appear here.</small></div>
+      } @else {
+        <div class="table-wrap"><table><thead><tr><th>USER</th><th>ROLE</th><th>STATUS</th><th>REGISTERED</th></tr></thead><tbody>
+          @for (user of data.recentlyRegisteredUsers; track user.id) {
+            <tr><td><strong>{{ user.fullName }}</strong><small>{{ user.email }}</small></td><td>{{ user.role.replaceAll('_', ' ') }}</td><td><span class="status-chip" [attr.data-status]="user.accountStatus">{{ user.accountStatus }}</span></td><td>{{ formatDate(user.createdAt) }}</td></tr>
+          }
+        </tbody></table></div>
+      }
+    </section>
+  }
+</section>

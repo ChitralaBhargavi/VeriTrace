@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #203d31;
+  background: #f7f9f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; scroll-behavior: smooth; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, select { font: inherit; }
+h1, h2, h3 { font-family: 'Manrope', 'DM Sans', sans-serif; }
+
+html { font-size: 16px; }
+
+.workspace .sidebar .workspace-label, .workspace .sidebar .nav-label { color: #596b60; font-size: 11px; }
+.workspace .sidebar .role-identity strong { color: #314a3e; font-size: 13px; }
+.workspace .sidebar .role-identity small { color: #5e7065; font-size: 14px; }
+.workspace .sidebar nav .nav-item { min-height: 42px; color: #435b4d; font-size: 14px; }
+.workspace .sidebar .access-note p { color: #526457; font-size: 12px; }
+.workspace .sidebar .exit-link { color: #435b4d; font-size: 13px; }
+.workspace .main-area .topbar .breadcrumb { color: #596b60; font-size: 14px; }
+.workspace .main-area .topbar .breadcrumb strong { color: #344e40; }
+.workspace .main-area .topbar .environment-pill { font-size: 10px; }
+
+body .workspace .main-area .page-content .supplier-page .supplier-heading h1,
+body .workspace .main-area .page-content .verifier-page .verifier-heading h1,
+body .workspace .main-area .page-content .admin-page .page-heading h1 { font-size: 30px; }
+body .workspace .main-area .page-content .supplier-page .supplier-heading p,
+body .workspace .main-area .page-content .supplier-page .supplier-muted,
+body .workspace .main-area .page-content .verifier-page .verifier-heading p,
+body .workspace .main-area .page-content .verifier-page .verifier-muted,
+body .workspace .main-area .page-content .admin-page .page-heading p { color: #4f6257; font-size: 15px; line-height: 1.65; }
+body .workspace .main-area .page-content .supplier-page .supplier-eyebrow,
+body .workspace .main-area .page-content .verifier-page .verifier-eyebrow,
+body .workspace .main-area .page-content .admin-page .eyebrow { color: #276344; font-size: 11px; }
+
+body .workspace .main-area .page-content .supplier-page .supplier-button,
+body .workspace .main-area .page-content .verifier-page .verifier-button,
+body .workspace .main-area .page-content .admin-page .primary-button { min-height: 42px; font-size: 14px; }
+body .workspace .main-area .page-content .supplier-page .supplier-actions .supplier-button { min-height: 38px; font-size: 13px; }
+body .workspace .main-area .page-content .verifier-page .verifier-panel h2,
+body .workspace .main-area .page-content .verifier-page .verifier-form-panel h2,
+body .workspace .main-area .page-content .supplier-page .supplier-panel h2,
+body .workspace .main-area .page-content .supplier-page .supplier-form-panel h2,
+body .workspace .main-area .page-content .admin-page .panel-heading h2 { font-size: 18px; }
+
+body .workspace .main-area .page-content .supplier-page .supplier-stat span,
+body .workspace .main-area .page-content .verifier-page .verifier-stat span { color: #4e6256; font-size: 14px; }
+body .workspace .main-area .page-content .supplier-page .supplier-stat strong,
+body .workspace .main-area .page-content .verifier-page .verifier-stat strong { font-size: 28px; }
+
+body .workspace .main-area .page-content .supplier-page .supplier-table th,
+body .workspace .main-area .page-content .verifier-page .verifier-table th,
+body .workspace .main-area .page-content .admin-page .table-wrap th { padding: 13px 11px; color: #45594d; font-size: 14px; }
+body .workspace .main-area .page-content .supplier-page .supplier-table td,
+body .workspace .main-area .page-content .verifier-page .verifier-table td,
+body .workspace .main-area .page-content .admin-page .table-wrap td { padding: 15px 11px; color: #344b3d; font-size: 14px; }
+body .workspace .main-area .page-content .admin-page .table-wrap td strong { color: #314a3d; font-size: 14px; }
+body .workspace .main-area .page-content .admin-page .table-wrap td small { color: #526459; font-size: 14px; }
+body .workspace .main-area .page-content .supplier-page .supplier-status,
+body .workspace .main-area .page-content .verifier-page .verifier-status,
+body .workspace .main-area .page-content .admin-page .status-chip { font-size: 14px; }
+
+body .workspace .main-area .page-content .supplier-page .supplier-field label,
+body .workspace .main-area .page-content .supplier-page .supplier-check,
+body .workspace .main-area .page-content .verifier-page .verifier-field label,
+body .workspace .main-area .page-content .admin-page .create-form label { color: #40574a; font-size: 14px; }
+body .workspace .main-area .page-content .supplier-page .supplier-field input,
+body .workspace .main-area .page-content .supplier-page .supplier-field textarea,
+body .workspace .main-area .page-content .supplier-page .supplier-field select,
+body .workspace .main-area .page-content .supplier-page .supplier-toolbar input,
+body .workspace .main-area .page-content .supplier-page .supplier-toolbar select,
+body .workspace .main-area .page-content .verifier-page .verifier-toolbar input,
+body .workspace .main-area .page-content .verifier-page .verifier-toolbar select,
+body .workspace .main-area .page-content .verifier-page .verifier-field input,
+body .workspace .main-area .page-content .verifier-page .verifier-field textarea,
+body .workspace .main-area .page-content .verifier-page .verifier-field select,
+body .workspace .main-area .page-content .admin-page .search-control input,
+body .workspace .main-area .page-content .admin-page .filters select,
+body .workspace .main-area .page-content .admin-page .create-form input { color: #2f4939; font-size: 14px; }
+body .workspace .main-area .page-content .supplier-page .supplier-field small,
+body .workspace .main-area .page-content .supplier-page .supplier-claim-meta,
+body .workspace .main-area .page-content .verifier-page .verifier-claim-meta,
+body .workspace .main-area .page-content .verifier-page .verifier-info span,
+body .workspace .main-area .page-content .verifier-page .verifier-info strong,
+body .workspace .main-area .page-content .verifier-page .verifier-claim p,
+body .workspace .main-area .page-content .verifier-page .verifier-evidence button,
+body .workspace .main-area .page-content .verifier-page .verifier-claim-history { color: #4d6255; font-size: 14px; }
+
+body .workspace .main-area .page-content .admin-page .record-count,
+body .workspace .main-area .page-content .admin-page .panel-heading p,
+body .workspace .main-area .page-content .admin-page .panel-heading > a,
+body .workspace .main-area .page-content .admin-page .metric-card > small,
+body .workspace .main-area .page-content .admin-page .metric-card > a,
+body .workspace .main-area .page-content .admin-page .pending-banner small,
+body .workspace .main-area .page-content .admin-page .pending-banner strong,
+body .workspace .main-area .page-content .admin-page .pending-banner > b,
+body .workspace .main-area .page-content .admin-page .state-card,
+body .workspace .main-area .page-content .admin-page .empty-state strong,
+body .workspace .main-area .page-content .admin-page .empty-state small,
+body .workspace .main-area .page-content .admin-page .table-footnote,
+body .workspace .main-area .page-content .admin-page .form-help,
+body .workspace .main-area .page-content .admin-page .text-button,
+body .workspace .main-area .page-content .admin-page .small-action,
+body .workspace .main-area .page-content .admin-page .feedback,
+body .workspace .main-area .page-content .admin-page .monitoring-note { color: #4f6257; font-size: 14px; }
+body .workspace .main-area .page-content .admin-page .metric-card { padding: 18px; }
+body .workspace .main-area .page-content .admin-page .panel { padding: 22px; }
+body .workspace .main-area .page-content .admin-page .metric-card > strong { font-size: 28px; }
+body .workspace .main-area .page-content .admin-page .primary-button { min-height: 42px; }
+
+body .workspace .main-area .page-content .supplier-page .supplier-alert,
+body .workspace .main-area .page-content .supplier-page .supplier-empty,
+body .workspace .main-area .page-content .verifier-page .verifier-alert,
+body .workspace .main-area .page-content .verifier-page .verifier-empty,
+body .workspace .main-area .page-content .verifier-page .verifier-banner { font-size: 14px; }
+
+body .workspace .main-area .page-content .placeholder .back-link { color: #435b4d; font-size: 14px; }
+body .workspace .main-area .page-content .placeholder .eyebrow { color: #276344; font-size: 11px; }
+body .workspace .main-area .page-content .placeholder h1 { font-size: 30px; }
+body .workspace .main-area .page-content .placeholder > p { color: #4f6257; font-size: 15px; }
+body .workspace .main-area .page-content .placeholder-panel { padding: 28px; }
+body .workspace .main-area .page-content .placeholder-panel strong { color: #3e5748; font-size: 16px; }
+body .workspace .main-area .page-content .placeholder-panel small { color: #4f6257; font-size: 13px; }
+
+.qr-preview { display: block; width: 100%; min-height: 300px; max-height: 430px; margin: 0 0 14px; border-radius: 9px; background: #10251c; object-fit: contain; }
+.qr-preview[hidden], .qr-file-input { display: none; }
+.qr-manual { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.qr-image-preview { display: block; max-width: min(100%, 440px); max-height: 360px; margin-top: 16px; border: 1px solid #dce7df; border-radius: 8px; object-fit: contain; }
+body .public-product-shell .prototype-banner { margin-bottom: 15px; border-color: #e7d8ad; color: #5e4d24; background: #fff9e8; }
+body .public-product-shell .prototype-banner strong { margin-right: 5px; }
+body .public-product-shell .public-product-brand a { font-size: 17px; }
+body .public-product-shell .public-product-brand small { color: #4f6257; font-size: 11px; }
+body .public-product-shell .public-product-card > header p,
+body .public-product-shell .public-product-card section > p,
+body .public-product-shell .public-product-error p { color: #4f6257; font-size: 15px; }
+body .public-product-shell .public-product-card section h2 { font-size: 19px; }
+body .public-product-shell .public-product-card .verifier-info span { color: #4f6257; font-size: 14px; }
+body .public-product-shell .public-product-card .verifier-info strong { color: #344b3d; font-size: 15px; }
+body .public-product-shell .public-product-card .verifier-claim h3 { font-size: 16px; }
+body .public-product-shell .public-product-card .verifier-claim-meta { color: #4d6255; font-size: 14px; }
+body .public-product-shell .public-product-card .verifier-status { font-size: 14px; }
+body .public-product-shell .public-product-verified small { color: #3f5b49; font-size: 14px; }
+body .public-product-shell .prototype-banner { font-size: 14px; }
+body .public-product-shell .public-product-card footer { color: #4f6257; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .page-content { padding: 24px 16px 36px; }
+  body .workspace .main-area .page-content .supplier-page .supplier-heading h1,
+  body .workspace .main-area .page-content .verifier-page .verifier-heading h1,
+  body .workspace .main-area .page-content .admin-page .page-heading h1 { font-size: 26px; }
+  body .workspace .main-area .page-content .supplier-page .supplier-heading p,
+  body .workspace .main-area .page-content .supplier-page .supplier-muted,
+  body .workspace .main-area .page-content .verifier-page .verifier-heading p,
+  body .workspace .main-area .page-content .verifier-page .verifier-muted,
+  body .workspace .main-area .page-content .admin-page .page-heading p { font-size: 14px; }
+  .qr-manual { grid-template-columns: 1fr; }
+  .qr-preview { min-height: 220px; }
+}

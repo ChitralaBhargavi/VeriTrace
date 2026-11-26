@@ -1,0 +1,36 @@
+<section class="dashboard">
+  <div class="welcome-row">
+    <div><span class="eyebrow">{{ role.title }} WORKSPACE</span><h1>{{ role.dashboardTitle }}</h1><p>{{ role.dashboardDescription }}</p></div>
+    <span class="welcome-icon" [attr.data-role]="role.key">{{ role.shortTitle.slice(0, 1) }}</span>
+  </div>
+  @switch (role.key) {
+    @case ('admin') {
+      <div class="notice-strip"><span>i</span><p><strong>Platform administration</strong> &nbsp;Manage access and monitor platform activity. Product verification decisions remain with independent verifiers.</p></div>
+      <div class="overview-grid">
+        <article class="overview-card"><span class="card-icon">↗</span><span class="card-label">ACCESS MANAGEMENT</span><h2>Registration requests</h2><p>Review and manage requests for access to VeriTrace.</p><span class="card-link">Workspace section <span>→</span></span></article>
+        <article class="overview-card"><span class="card-icon olive">⌂</span><span class="card-label">ORGANIZATIONS</span><h2>Suppliers &amp; verifiers</h2><p>Manage supplier, verifier and sustainability manager accounts.</p><span class="card-link">Workspace section <span>→</span></span></article>
+        <article class="overview-card"><span class="card-icon blue">▤</span><span class="card-label">PLATFORM ACTIVITY</span><h2>Product oversight</h2><p>Monitor product activity across the platform without making verification decisions.</p><span class="card-link">Workspace section <span>→</span></span></article>
+      </div>
+    }
+    @case ('supplier') {
+      <div class="supplier-banner"><div><span class="banner-label">PRODUCT PROVIDER</span><h2>Build a clear product record.</h2><p>Add product details and supporting documents before submitting a product for independent review.</p></div><span class="banner-symbol">✳</span></div>
+      <div class="overview-grid two-cards">
+        <article class="overview-card"><span class="card-icon">▤</span><span class="card-label">PRODUCT WORKSPACE</span><h2>Your products</h2><p>Product records and their current review status will be available here.</p><span class="card-link">Workspace section <span>→</span></span></article>
+        <article class="overview-card"><span class="card-icon olive">✓</span><span class="card-label">INDEPENDENT REVIEW</span><h2>Review progress</h2><p>Follow verifier remarks and resubmission requests for your products.</p><span class="card-link">Workspace section <span>→</span></span></article>
+      </div>
+    }
+    @case ('verifier') {
+      <div class="notice-strip verifier-note"><span>✓</span><p><strong>Independent review workspace</strong> &nbsp;Assess submitted product information and evidence. Verification authority is separate from platform account administration.</p></div>
+      <div class="review-panel"><div class="panel-heading"><div><span class="card-label">VERIFICATION</span><h2>Review queue</h2></div><span class="queue-symbol">⌕</span></div><p>Products submitted for verification will appear here when the review workflow is connected.</p><div class="empty-state"><span>▤</span><strong>No review items are connected yet</strong><small>This is a placeholder for the verification queue.</small></div></div>
+      <div class="history-note"><span>↻</span><p><strong>Decision history</strong> Previous verification decisions will be available in the dedicated history section.</p></div>
+    }
+    @case ('manager') {
+      <div class="manager-banner"><span class="banner-label">READ-ONLY PRODUCT EXPLORATION</span><h2>Explore sustainability information with clarity.</h2><p>Browse product details and verification outcomes. This workspace does not change claims or decisions.</p></div>
+      <div class="overview-grid">
+        <article class="overview-card"><span class="card-icon">⌕</span><span class="card-label">DISCOVER</span><h2>Product catalogue</h2><p>Find product information and review published sustainability details.</p><span class="card-link">Workspace section <span>→</span></span></article>
+        <article class="overview-card"><span class="card-icon olive">✓</span><span class="card-label">UNDERSTAND</span><h2>Verification results</h2><p>View accepted, rejected and pending verification outcomes.</p><span class="card-link">Workspace section <span>→</span></span></article>
+        <article class="overview-card"><span class="card-icon blue">⌗</span><span class="card-label">TRACE</span><h2>QR lookup</h2><p>QR scanning and product lookup will be introduced in a later phase.</p><span class="card-link">Workspace section <span>→</span></span></article>
+      </div>
+    }
+  }
+</section>

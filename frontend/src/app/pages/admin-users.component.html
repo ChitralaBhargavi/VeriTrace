@@ -1,0 +1,85 @@
+<section class="admin-page">
+  <div class="page-heading">
+    <div><span class="eyebrow">ACCOUNT MANAGEMENT</span><h1>{{ info.title }}</h1><p>{{ info.description }}</p></div>
+    <span class="record-count">{{ users.length }} {{ users.length === 1 ? 'account' : 'accounts' }}</span>
+  </div>
+
+  @if (message) { <div class="feedback" [class.feedback-error]="isError" role="status">{{ message }}</div> }
+
+  @if (canCreateUser) {
+    <section class="panel create-panel">
+      <div class="panel-heading"><div><span class="eyebrow">ADMIN PROVISIONING</span><h2>Create {{ section === 'verifiers' ? 'verifier' : 'manager' }} account</h2><p>New accounts are approved and can sign in as soon as they are created.</p></div></div>
+      <form class="create-form" [formGroup]="createForm" (ngSubmit)="createAccount()">
+        <label>Full name<input formControlName="fullName" autocomplete="name" placeholder="Full name"></label>
+        <label>Email address<input formControlName="email" type="email" autocomplete="email" placeholder="name@organization.com"></label>
+        <label>Initial password<input formControlName="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+        <button class="primary-button" type="submit" [disabled]="saving || createForm.invalid">{{ saving ? 'Creating…' : 'Create account' }}</button>
+      </form>
+      @if (createForm.controls.password.touched && createForm.controls.password.invalid) { <small class="form-help form-error">Use an initial password of at least 8 characters.</small> }
+    </section>
+  }
+
+  <section class="panel users-panel">
+    <div class="panel-heading user-list-heading"><div><span class="eyebrow">{{ isRegistrationQueue ? 'REVIEW QUEUE' : 'DIRECTORY' }}</span><h2>{{ isRegistrationQueue ? 'User approval requests' : 'Account directory' }}</h2></div>
+      <div class="filters">
+        <label class="search-control"><span>⌕</span><input aria-label="Search users by name or email" [value]="search" (input)="setSearch($event)" placeholder="Search name or email"></label>
+      @if (isRegistrationQueue) {
+        <select aria-label="Filter applications by status" [value]="applicationStatusFilter" (change)="setStatus($event)"><option value="">All applications</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option></select>
+        <select aria-label="Filter applications by role" [value]="applicationRoleFilter" (change)="setApplicationRole($event)"><option value="">All roles</option><option value="SUPPLIER">Supplier</option><option value="THIRD_PARTY_VERIFIER">Third-Party Verifier</option></select>
+      } @else {
+        <select aria-label="Filter by status" [value]="statusFilter" (change)="setStatus($event)"><option value="">All statuses</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option><option value="DISABLED">Disabled</option></select>
+      }
+      </div>
+    </div>
+    @if (loading) {
+      <div class="state-card">Loading account records…</div>
+    } @else if (loadError) {
+      <div class="state-card error-state" role="alert">{{ loadError }} <button type="button" class="inline-button" (click)="load()">Retry</button></div>
+    } @else if (users.length === 0) {
+      <div class="empty-state"><span class="empty-icon">{{ isRegistrationQueue ? '◷' : '◎' }}</span><strong>{{ isRegistrationQueue ? 'No applications match these filters' : 'No matching accounts' }}</strong><small>{{ isRegistrationQueue ? 'New Supplier and Third-Party Verifier requests will appear here.' : 'Try another search or filter, or check back later.' }}</small></div>
+    } @else {
+      <div class="table-wrap"><table><thead><tr><th>APPLICANT</th><th>REQUESTED ROLE</th><th>ORGANIZATION</th><th>STATUS</th><th>SUBMITTED</th><th>DOCUMENTS</th><th>DETAILS</th><th>ACTIONS</th></tr></thead><tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td><strong>{{ user.fullName }}</strong><small>{{ user.email }}</small></td>
+            <td>{{ isRegistrationQueue ? (user.requestedRole ?? user.role).replaceAll('_', ' ') : user.role.replaceAll('_', ' ') }}</td>
+            <td>{{ user.organizationName || user.companyName || '—' }}</td>
+            <td><span class="status-chip" [attr.data-status]="isRegistrationQueue ? (user.applicationStatus ?? user.accountStatus) : user.accountStatus">{{ isRegistrationQueue ? (user.applicationStatus ?? user.accountStatus) : user.accountStatus }}</span></td>
+            <td>{{ formatDate(isRegistrationQueue ? (user.submittedAt ?? user.createdAt) : user.createdAt) }}</td>
+            <td>{{ isRegistrationQueue ? (user.documentCount ?? 0) : '—' }}</td>
+            <td><button class="text-button" type="button" (click)="openDetails(user)">{{ selectedUser?.id === user.id ? 'Close' : 'View' }}</button></td>
+            <td class="action-cell">
+              @if (isRegistrationQueue && (user.applicationStatus ?? user.accountStatus) === 'PENDING') {
+                <button class="small-action approve-action" type="button" [disabled]="saving" (click)="review(user, 'approve')">Approve</button>
+                <button class="small-action reject-action" type="button" [disabled]="saving" (click)="review(user, 'reject')">Reject</button>
+              } @else if (!isRegistrationQueue && user.accountStatus !== 'PENDING' && user.accountStatus !== 'REJECTED') {
+                <button class="small-action" type="button" [disabled]="saving" (click)="toggleStatus(user)">{{ user.accountStatus === 'DISABLED' ? 'Activate' : 'Deactivate' }}</button>
+              } @else { <span class="no-action">—</span> }
+            </td>
+          </tr>
+          @if (selectedUser?.id === user.id) {
+            <tr class="details-row"><td colspan="8">
+              <div class="details-content"><span><small>FULL NAME</small><strong>{{ user.fullName }}</strong></span><span><small>EMAIL</small><strong>{{ user.email }}</strong></span><span><small>ROLE</small><strong>{{ user.requestedRole ?? user.role }}</strong></span><span><small>APPLICATION STATUS</small><strong>{{ user.applicationStatus ?? user.accountStatus }}</strong></span></div>
+              @if (isRegistrationQueue && !selectedDetails) { <p class="form-help">Loading full application details…</p> }
+              @if (selectedDetails) {
+                <div class="details-content registration-profile">
+                  @for (entry of registrationFields; track entry.label) { <span><small>{{ entry.label }}</small><strong>{{ entry.value }}</strong></span> }
+                </div>
+                <h3>Supporting documents</h3>
+                @if (selectedDetails.documents.length === 0) { <p class="form-help">No supporting documents were uploaded.</p> }
+                @for (document of selectedDetails.documents; track document.id) {
+                  <div class="file-row"><span><strong>{{ document.category }}</strong> · {{ document.fileName }} · {{ document.contentType }} · {{ document.size }} bytes</span><button class="text-button" type="button" (click)="openRegistrationDocument(document.id, document.fileName)">View / download</button></div>
+                }
+                @if (selectedDetails.application.rejectionReason) { <p class="form-help"><strong>Rejection reason:</strong> {{ selectedDetails.application.rejectionReason }}</p> }
+                @if (selectedDetails.application.internalReviewNote) { <p class="form-help"><strong>Internal review note:</strong> {{ selectedDetails.application.internalReviewNote }}</p> }
+                @if (selectedDetails.application.reviewedBy) { <p class="form-help"><strong>Reviewed by:</strong> {{ selectedDetails.application.reviewedBy.fullName }} ({{ selectedDetails.application.reviewedBy.email }}) · {{ selectedDetails.application.reviewedAt ? formatDate(selectedDetails.application.reviewedAt) : '' }}</p> }
+                @if (selectedDetails.application.emailStatus) { <p class="form-help">Decision email status: {{ selectedDetails.application.emailStatus }}{{ selectedDetails.application.emailError ? ' — ' + selectedDetails.application.emailError : '' }}</p> }
+              }
+            </td></tr>
+          }
+        }
+      </tbody></table></div>
+      <p class="table-footnote">Showing up to 250 matching records.</p>
+    }
+  </section>
+</section>

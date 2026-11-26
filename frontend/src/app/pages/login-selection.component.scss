@@ -1,0 +1,14 @@
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(ellipse at 50% 30%, #eff7ee, #fafcf9 59%, #f5f8f5); color: #1c3c30; }
+.auth-header { height: 78px; padding: 0 max(30px, calc((100% - 1120px) / 2)); display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; gap: 10px; align-items: center; color: #153d30; font-size: 19px; font-weight: 750; text-decoration: none; }.brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px 10px 10px 3px; color: #fff; background: #18764f; }
+.back-link { color: #60766a; font-size: 12px; font-weight: 600; text-decoration: none; }.mobile-back { display: none; }
+.selection-content { width: min(100% - 40px, 660px); margin: auto; padding: 45px 0 55px; text-align: center; }
+.eyebrow { color: #287751; font-size: 10px; font-weight: 750; letter-spacing: 1.6px; }.selection-content h1 { margin: 13px 0 9px; font-size: 36px; letter-spacing: -1.4px; }.intro { margin: 0 auto; color: #74837b; font-size: 13px; line-height: 1.7; }
+.role-grid { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+.role-card { min-height: 96px; padding: 16px; display: flex; gap: 13px; align-items: center; border: 1px solid #e4ece4; border-radius: 12px; background: #fff; box-shadow: 0 4px 15px #32563c08; text-decoration: none; transition: .18s; }
+.role-card:hover { border-color: #9dc9a7; box-shadow: 0 9px 23px #32563c12; transform: translateY(-2px); }
+.role-icon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; color: #26764e; background: #eaf4e9; font-size: 13px; font-weight: 750; }.role-icon[data-role="verifier"] { color: #6a7750; background: #f1f3e9; }.role-icon[data-role="manager"] { color: #3e756a; background: #eaf3f1; }
+.role-copy { flex: 1; }.role-copy strong, .role-copy small { display: block; }.role-copy strong { color: #29483a; font-size: 12px; }.role-copy small { margin-top: 6px; color: #839087; font-size: 10px; line-height: 1.5; }.arrow { color: #44805c; font-size: 17px; }
+.register-prompt { margin-top: 24px; color: #7e8a82; font-size: 11px; }.register-prompt a { color: #23774d; font-weight: 700; text-decoration: none; }
+.auth-footer { padding: 20px; color: #91a097; font-size: 10px; text-align: center; }
+@media(max-width: 560px) { .auth-header { height: 66px; padding: 0 21px; }.auth-header > .back-link { display: none; }.mobile-back { display: inline-block; margin-bottom: 24px; }.selection-content { padding-top: 25px; }.selection-content h1 { font-size: 31px; }.role-grid { grid-template-columns: 1fr; }.role-card { min-height: 84px; } }

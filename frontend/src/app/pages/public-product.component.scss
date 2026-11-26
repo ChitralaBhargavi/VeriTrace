@@ -1,0 +1,20 @@
+@use './verifier-workspace';
+
+.public-product-shell { min-height: 100vh; padding: 22px 18px 48px; color: #233d35; background: #f5f8f5; }
+.public-product-brand { display: flex; max-width: 920px; align-items: center; justify-content: space-between; margin: 0 auto 24px; }
+.public-product-brand a { display: flex; align-items: center; gap: 9px; color: #244b3b; font-size: 15px; font-weight: 800; text-decoration: none; }
+.public-product-brand a span { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; color: white; background: #28735f; }
+.public-product-brand small { color: #7b8b82; font-size: 9px; font-weight: 750; letter-spacing: 1px; }
+.public-product-card, .public-product-error { max-width: 920px; padding: 24px; margin: 0 auto; border: 1px solid #e3ebe6; border-radius: 12px; background: white; box-shadow: 0 12px 40px #1937290b; }
+.public-product-card > header h1, .public-product-error h1 { margin: 7px 0; color: #203d35; font-size: clamp(24px, 4vw, 34px); }
+.public-product-card > header p, .public-product-card section > p, .public-product-error p { color: #718179; font-size: 12px; line-height: 1.7; }
+.public-product-verified { display: flex; align-items: center; gap: 11px; padding: 14px; margin-bottom: 20px; border: 1px solid #d5e9db; border-radius: 9px; color: #2b704b; background: #f0f8f1; }
+.public-product-check { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; color: white; background: #388658; }
+.public-product-verified strong, .public-product-verified small { display: block; }
+.public-product-verified small { margin-top: 4px; color: #6d8073; font-size: 10px; }
+.public-product-image { display: block; max-width: 100%; max-height: 380px; margin: 0 auto 19px; border-radius: 8px; object-fit: contain; }
+.public-product-card section { padding: 19px 0; border-top: 1px solid #edf1ee; }
+.public-product-card section h2 { margin: 0 0 12px; color: #345743; font-size: 15px; }
+.public-product-card footer { padding-top: 15px; border-top: 1px solid #edf1ee; color: #7b8981; font-size: 10px; line-height: 1.7; }
+.public-product-error a { color: #28715b; font-size: 12px; font-weight: 700; }
+@media (max-width: 580px) { .public-product-shell { padding: 12px 10px 30px; }.public-product-card, .public-product-error { padding: 16px; }.public-product-brand small { font-size: 7px; } }

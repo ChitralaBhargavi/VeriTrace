@@ -1,0 +1,114 @@
+<main class="register-page">
+  <header>
+    <a class="brand" routerLink="/"><span class="brand-mark">V</span><span>VeriTrace</span></a>
+    <a class="back-link" routerLink="/login">Already have access? Sign in</a>
+  </header>
+  <section class="register-card">
+    <span class="eyebrow">JOIN VERITRACE</span>
+    @if (completed) {
+      <h1>{{ submittedRole === 'SUSTAINABILITY_MANAGER' ? 'Account created' : 'Application submitted' }}</h1>
+      <p class="intro">{{ notice }}</p>
+      @if (submittedRole !== 'SUSTAINABILITY_MANAGER') {
+        <div class="role-note pending-note"><strong>Pending approval</strong><span>Your account is not active yet. An Organization Admin will review your details and supporting documents before dashboard access is enabled.</span></div>
+      }
+      <a class="submit-button finish-link" routerLink="/login">Continue to sign in</a>
+    } @else {
+      <h1>Request an account</h1>
+      <p class="intro">Choose your workspace. Supplier and verifier accounts require administrator review.</p>
+      <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+        <label for="role">Account role <span>*</span></label>
+        <select id="role" formControlName="role" (change)="setRole($event)">
+          <option value="SUSTAINABILITY_MANAGER">Sustainable Manager</option>
+          <option value="SUPPLIER">Supplier</option>
+          <option value="THIRD_PARTY_VERIFIER">Third-Party Verifier</option>
+        </select>
+
+        @if (isPendingRole) {
+          <div class="form-grid">
+            <label>Contact person's full name <span>*</span><input formControlName="fullName" autocomplete="name" [class.invalid]="fieldInvalid('fullName')"></label>
+            <label>Phone number <span>*</span><input formControlName="phone" type="tel" autocomplete="tel" [class.invalid]="fieldInvalid('phone')"></label>
+          </div>
+        }
+        <label>Email address <span>*</span><input formControlName="email" type="email" autocomplete="email" placeholder="you@organization.com" [class.invalid]="fieldInvalid('email')"></label>
+        @if (fieldInvalid('email')) { <small class="field-error">Enter a valid email address.</small> }
+        <div class="form-grid">
+          <label>Password <span>*</span><input formControlName="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" [class.invalid]="fieldInvalid('password')"></label>
+          <label>Confirm password <span>*</span><input formControlName="confirmPassword" type="password" autocomplete="new-password"></label>
+        </div>
+        @if (fieldInvalid('password')) { <small class="field-error">Use a password between 8 and 128 characters.</small> }
+
+        @if (role === 'SUPPLIER') {
+          <h2>Company information</h2>
+          <div class="form-grid">
+            <label>Company name <span>*</span><input formControlName="companyName" autocomplete="organization" [class.invalid]="fieldInvalid('companyName')"></label>
+            <label>Company registration number <span>*</span><input formControlName="registrationNumber" [class.invalid]="fieldInvalid('registrationNumber')"></label>
+            <label>Company type <span>*</span><input formControlName="companyType" placeholder="Manufacturer, distributor…" [class.invalid]="fieldInvalid('companyType')"></label>
+            <label>Website<input formControlName="website" type="url" autocomplete="url"></label>
+            <label>Country <span>*</span><input formControlName="country" autocomplete="country-name" [class.invalid]="fieldInvalid('country')"></label>
+            <label>State / province <span>*</span><input formControlName="state" [class.invalid]="fieldInvalid('state')"></label>
+            <label>City <span>*</span><input formControlName="city" autocomplete="address-level2" [class.invalid]="fieldInvalid('city')"></label>
+            <label>GST number (where applicable)<input formControlName="gstNumber"></label>
+          </div>
+          <label>Business address <span>*</span><textarea formControlName="businessAddress" autocomplete="street-address" [class.invalid]="fieldInvalid('businessAddress')"></textarea></label>
+          <label>Business description <span>*</span><textarea formControlName="businessDescription" [class.invalid]="fieldInvalid('businessDescription')"></textarea></label>
+          <label>Manufacturing or supply details <span>*</span><textarea formControlName="manufacturingDetails" placeholder="Describe the products you manufacture or supply" [class.invalid]="fieldInvalid('manufacturingDetails')"></textarea></label>
+          <h2>Company supporting documents</h2>
+          <p class="section-help">Upload at least one valid company document. PDF, JPG, JPEG or PNG; maximum 5 MB per file and 12 files total. Additional documents are optional.</p>
+          @for (category of supplierDocumentCategories; track category) {
+            <div class="document-field">
+              <label>{{ category }}
+                <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" (change)="onFilesSelected(category, $event)">
+              </label>
+              @for (file of filesFor(category); track $index; let i = $index) {
+                <div class="file-row"><span>{{ file.name }} · {{ (file.size / 1024).toFixed(0) }} KB</span><button type="button" (click)="removeFile(category, i)" aria-label="Remove file">Remove</button></div>
+              }
+            </div>
+          }
+        }
+
+        @if (role === 'THIRD_PARTY_VERIFIER') {
+          <h2>Organization information</h2>
+          <div class="form-grid">
+            <label>Verification organization <span>*</span><input formControlName="organizationName" autocomplete="organization" [class.invalid]="fieldInvalid('organizationName')"></label>
+            <label>Organization type <span>*</span><input formControlName="organizationType" [class.invalid]="fieldInvalid('organizationType')"></label>
+            <label>Registration number <span>*</span><input formControlName="registrationNumber" [class.invalid]="fieldInvalid('registrationNumber')"></label>
+            <label>Website<input formControlName="website" type="url"></label>
+            <label>Country <span>*</span><input formControlName="country" [class.invalid]="fieldInvalid('country')"></label>
+            <label>State / province <span>*</span><input formControlName="state" [class.invalid]="fieldInvalid('state')"></label>
+            <label>City <span>*</span><input formControlName="city" [class.invalid]="fieldInvalid('city')"></label>
+          </div>
+          <label>Business address <span>*</span><textarea formControlName="businessAddress" [class.invalid]="fieldInvalid('businessAddress')"></textarea></label>
+          <label>Organization description <span>*</span><textarea formControlName="organizationDescription" [class.invalid]="fieldInvalid('organizationDescription')"></textarea></label>
+          <h2>Professional eligibility</h2>
+          <div class="form-grid">
+            <label>Verification services offered <span>*</span><textarea formControlName="servicesOffered" [class.invalid]="fieldInvalid('servicesOffered')"></textarea></label>
+            <label>Areas of expertise <span>*</span><textarea formControlName="areasOfExpertise" [class.invalid]="fieldInvalid('areasOfExpertise')"></textarea></label>
+            <label>Professional qualifications <span>*</span><textarea formControlName="qualifications" [class.invalid]="fieldInvalid('qualifications')"></textarea></label>
+            <label>Years of experience <span>*</span><input formControlName="yearsExperience" type="number" min="0" max="100" [class.invalid]="fieldInvalid('yearsExperience')"></label>
+            <label>Accreditation body<input formControlName="accreditationBody"></label>
+            <label>Accreditation / certification number<input formControlName="accreditationNumber"></label>
+          </div>
+          <h2>Supporting documents</h2>
+          <p class="section-help">Upload at least one document supporting verification eligibility, such as an accreditation certificate, qualification or organization registration. PDF, JPG, JPEG or PNG; maximum 5 MB per file and 12 files total.</p>
+          @for (category of verifierDocumentCategories; track category) {
+            <div class="document-field">
+              <label>{{ category }}
+                <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" (change)="onFilesSelected(category, $event)">
+              </label>
+              @for (file of filesFor(category); track $index; let i = $index) {
+                <div class="file-row"><span>{{ file.name }} · {{ (file.size / 1024).toFixed(0) }} KB</span><button type="button" (click)="removeFile(category, i)" aria-label="Remove file">Remove</button></div>
+              }
+            </div>
+          }
+        }
+
+        @if (role === 'SUSTAINABILITY_MANAGER') {
+          <div class="role-note"><strong>Manager account</strong><span>Managers can sign in after registration. No company documents or approval are required.</span></div>
+        }
+        <button class="submit-button" type="submit" [disabled]="submitting">{{ submitting ? 'Submitting…' : (isPendingRole ? 'Submit application' : 'Create account') }} <span>→</span></button>
+      </form>
+      @if (notice) { <p class="notice" [class.error]="isError" role="alert">{{ notice }}</p> }
+      <p class="admin-note">Organization Admin accounts are provisioned separately to protect platform access.</p>
+    }
+  </section>
+</main>

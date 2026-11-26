@@ -1,0 +1,19 @@
+<section class="admin-page">
+  <div class="page-heading"><div><span class="eyebrow">AUDIT TRAIL</span><h1>Platform activity</h1><p>Recent account and registration events recorded by VeriTrace.</p></div><span class="record-count">{{ activities.length }} events</span></div>
+  <section class="panel activity-panel">
+    <div class="panel-heading"><div><span class="eyebrow">ACCOUNT EVENTS</span><h2>Recent activity</h2></div></div>
+    @if (loading) {
+      <div class="state-card">Loading activity records…</div>
+    } @else if (error) {
+      <div class="state-card error-state" role="alert">{{ error }} <button type="button" class="inline-button" (click)="load()">Retry</button></div>
+    } @else if (activities.length === 0) {
+      <div class="empty-state"><span class="empty-icon">↻</span><strong>No activity recorded yet</strong><small>New registrations and account changes will be listed here.</small></div>
+    } @else {
+      <div class="activity-list">
+        @for (activity of activities; track activity.id) {
+          <article class="activity-item"><span class="activity-dot" [attr.data-type]="activity.type"></span><div class="activity-copy"><strong>{{ eventLabel(activity.type) }}</strong><p>{{ activity.details }}</p><small>{{ activity.targetName }} · {{ activity.targetEmail }}</small></div><time>{{ formatDate(activity.createdAt) }}</time></article>
+        }
+      </div>
+    }
+  </section>
+</section>

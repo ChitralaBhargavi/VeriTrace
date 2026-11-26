@@ -1,0 +1,51 @@
+{
+  "name": "veritrace-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VeriTrace REST API foundation",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "seed:demo": "tsx src/scripts/seed-demo.ts",
+    "seed:admin": "tsx src/scripts/seed-admin.ts",
+    "test:auth": "tsx src/scripts/test-auth.ts",
+    "test:supplier": "tsx src/scripts/test-supplier.ts",
+    "test:verifier": "tsx src/scripts/test-verifier.ts",
+    "test:manager": "tsx src/scripts/test-manager.ts",
+    "test:qr": "tsx src/scripts/test-qr.ts",
+    "test:carbon-autofill": "tsx src/scripts/test-carbon-autofill.ts",
+    "test:carbon-flow": "tsx src/scripts/test-carbon-flow.ts",
+    "test:verification-claims": "tsx src/scripts/test-verification-claims.ts",
+    "test:e2e": "tsx src/scripts/test-e2e.ts",
+    "test:demo": "tsx src/scripts/test-demo.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.3.1",
+    "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.10.5",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.6",
+    "tsx": "^4.19.2",
+    "typescript": "~5.7.2"
+  }
+}

@@ -1,0 +1,14 @@
+.interactive-chart { position: relative; overflow: visible; min-width: 0; }
+.chart-svg-wrap { width: 100%; overflow: visible; }
+.chart-svg { display: block; width: 100%; height: auto; min-height: 230px; overflow: visible; }
+.chart-axis { stroke: #dce5df; stroke-width: 1.5; }
+.chart-label { fill: #40564a; font: 12px 'DM Sans', sans-serif; }
+.chart-point, .chart-donut-segment, .chart-svg rect { cursor: pointer; transition: filter 120ms ease, opacity 120ms ease; }
+.chart-point:hover, .chart-point:focus, .chart-donut-segment:hover, .chart-donut-segment:focus, .chart-svg rect:hover, .chart-svg rect:focus { filter: brightness(1.13) drop-shadow(0 2px 3px #153d302e); outline: none; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; padding: 6px 6px 0; color: #3e5548; font-size: 13px; }
+.chart-legend span { display: inline-flex; gap: 7px; align-items: center; }
+.chart-legend i { width: 11px; height: 11px; display: inline-block; border-radius: 3px; }
+.donut-total { fill: #244638; font: 700 28px 'Manrope', sans-serif; }
+.donut-caption { fill: #506458; font: 13px 'DM Sans', sans-serif; }
+.chart-tooltip { position: absolute; z-index: 20; max-width: 280px; min-width: 190px; padding: 11px 13px; border: 1px solid #d5e0d9; border-radius: 8px; color: #f7fbf8; background: #193b2d; box-shadow: 0 8px 24px #15291e38; font: 13px/1.55 'DM Sans', sans-serif; white-space: pre-line; pointer-events: none; }
+.chart-empty { min-height: 130px; display: grid; place-items: center; color: #4f6257; font-size: 14px; }

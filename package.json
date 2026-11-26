@@ -1,0 +1,21 @@
+{
+  "name": "veritrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VeriTrace product sustainability and traceability platform",
+  "scripts": {
+    "frontend": "npm --prefix frontend run start",
+    "backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "check:backend": "npm --prefix backend run check",
+    "test:supplier": "npm --prefix backend run test:supplier",
+    "test:verifier": "npm --prefix backend run test:verifier",
+    "test:manager": "npm --prefix backend run test:manager",
+    "test:qr": "npm --prefix backend run test:qr",
+    "seed:admin": "npm --prefix backend run seed:admin",
+    "seed": "npm --prefix backend run seed:demo",
+    "test:auth": "npm --prefix backend run test:auth",
+    "test:e2e": "npm --prefix backend run test:e2e",
+    "test:demo": "npm --prefix backend run test:demo"
+  }
+}
